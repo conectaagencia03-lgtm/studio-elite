@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Élite — Imagem Executiva em São Paulo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg: #0D0B08;
+  --bg2: #141109;
+  --bg3: #1C1710;
+  --gold: #C9A355;
+  --gold-l: #E8CC88;
+  --gold-p: #F5EDD6;
+  --gold-dim: rgba(201,163,85,0.15);
+  --white: #FAF7F2;
+  --off: #E8E2D6;
+  --muted: rgba(250,247,242,0.5);
+  --dim: rgba(250,247,242,0.25);
+  --border: rgba(201,163,85,0.2);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Outfit', sans-serif;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,163,85,0.5);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.4s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  transform: translate(-50%, -50%);
+}
+body:hover .cursor-ring { opacity: 1; }
+a:hover ~ .cursor, button:hover ~ .cursor { transform: translate(-50%,-50%) scale(2.5); }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(13,11,8,0.95);
+  backdrop-filter: blur(20px);
+  padding: 16px 60px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--gold);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 2px;
+  cursor: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--gold-l); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 60px 80px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 40%, rgba(201,163,85,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,163,85,0.04) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,163,85,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,163,85,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-line { width: 40px; height: 1px; background: var(--gold); }
+.hero-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.4s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.6s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.8s forwards;
+}
+.btn-primary {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--gold);
+  border: none;
+  padding: 16px 36px;
+  border-radius: 2px;
+  cursor: none;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); }
+.btn-ghost {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  padding: 15px 32px;
+  border-radius: 2px;
+  cursor: none;
+  text-decoration: none;
+  transition: color 0.3s, border-color 0.3s;
+  display: inline-block;
+}
+.btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+.hero-stats {
+  position: absolute;
+  right: 60px;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.2s forwards;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  padding: 20px 28px;
+  text-align: right;
+}
+.hero-stat:first-child { border-radius: 4px 4px 0 0; }
+.hero-stat:last-child { border-radius: 0 0 4px 4px; }
+.stat-val {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-lbl {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+/* DIVIDER */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 60px;
+  margin: 0;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* SECTION BASE */
+section { padding: 120px 60px; }
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.section-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.section-h {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.section-h em { font-style: italic; color: var(--gold); }
+.section-p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 540px;
+}
+
+/* COMO FUNCIONA */
+.como {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.como-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 60px;
+}
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: all 0.3s;
+}
+.step:first-child { border-top: 1px solid var(--border); }
+.step:hover { padding-left: 12px; }
+.step-num {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: 0.4;
+  line-height: 1;
+  min-width: 48px;
+  transition: opacity 0.3s;
+}
+.step:hover .step-num { opacity: 1; }
+.step-content h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--off);
+}
+.step-content p {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.step-duration {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.como-visual {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.como-visual::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 60%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,163,85,0.12) 0%, transparent 70%);
+}
+.visual-placeholder {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.visual-placeholder .big-num {
+  font-family: var(--serif);
+  font-size: 8rem;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: 0.15;
+  line-height: 1;
+}
+.visual-placeholder p {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 8px;
+}
+.visual-badge {
+  position: absolute;
+  bottom: 32px;
+  left: 32px;
+  right: 32px;
+  background: rgba(13,11,8,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 24px;
+}
+.visual-badge-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+.visual-badge-val {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* PARA QUEM */
+.para-quem { background: var(--bg); }
+.perfis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  margin-top: 60px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.perfil {
+  background: var(--bg2);
+  padding: 40px 32px;
+  transition: background 0.3s;
+}
+.perfil:hover { background: var(--bg3); }
+.perfil-icon {
+  font-size: 32px;
+  margin-bottom: 20px;
+  display: block;
+}
+.perfil h3 {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--off);
+  margin-bottom: 12px;
+}
+.perfil p {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.perfil-tag {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 4px 12px;
+  border: 1px solid rgba(201,163,85,0.3);
+  border-radius: 2px;
+}
+
+/* PLANOS */
+.planos { background: var(--bg2); border-top: 1px solid var(--border); }
+.planos-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 60px;
+}
+.planos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: visible;
+}
+.plano-card {
+  background: var(--bg3);
+  padding: 48px 36px;
+  position: relative;
+  transition: background 0.3s;
+}
+.plano-card:hover { background: #222016; }
+.plano-card.featured {
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  margin: -1px;
+  z-index: 2;
+}
+.plano-card.featured:hover { background: #141209; }
+.featured-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.plano-nome {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.plano-preco {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.plano-preco small {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+}
+.plano-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 20px 0 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.plano-features { list-style: none; margin-bottom: 36px; }
+.plano-features li {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.plano-features li::before {
+  content: '—';
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.btn-plano {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 2px;
+  cursor: none;
+  transition: all 0.3s;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: transparent;
+}
+.btn-plano:hover { border-color: var(--gold); color: var(--gold); }
+.plano-card.featured .btn-plano {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+.plano-card.featured .btn-plano:hover { background: var(--gold-l); border-color: var(--gold-l); }
+
+/* UPSELLS */
+.upsell-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 24px;
+}
+.upsell-item {
+  background: var(--bg);
+  padding: 24px 20px;
+  text-align: center;
+  transition: background 0.3s;
+}
+.upsell-item:hover { background: var(--bg3); }
+.upsell-p {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+.upsell-n { font-size: 12px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+
+/* DEPOIMENTOS */
+.depo { background: var(--bg); }
+.depo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 60px;
+}
+.depo-card {
+  background: var(--bg2);
+  padding: 40px 32px;
+  transition: background 0.3s;
+}
+.depo-card:hover { background: var(--bg3); }
+.depo-quote {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--off);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.depo-author { display: flex; align-items: center; gap: 14px; }
+.depo-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--gold);
+}
+.depo-info strong { display: block; font-size: 14px; font-weight: 500; color: var(--off); }
+.depo-info span { font-size: 12px; color: var(--dim); }
+
+/* CTA FINAL */
+.cta-final {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.cta-final .section-h { max-width: 600px; margin: 0 auto 20px; }
+.cta-final .section-p { margin: 0 auto 48px; text-align: center; }
+.cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-note { font-size: 12px; color: var(--dim); margin-top: 24px; }
+
+/* FOOTER */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+.footer-logo span { color: var(--gold); }
+.footer-links { display: flex; gap: 32px; list-style: none; }
+.footer-links a {
+  font-size: 12px;
+  color: var(--dim);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 12px; color: var(--dim); }
+
+/* WHATSAPP FLOAT */
+.wa-float {
+  position: fixed;
+  bottom: 36px;
+  right: 36px;
+  z-index: 500;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+  cursor: none;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 20px 24px; }
+  nav.scrolled { padding: 14px 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px; }
+  .hero { padding: 100px 24px 80px; }
+  .hero-stats { display: none; }
+  .hero h1 { font-size: 2.8rem; }
+  .como-grid { grid-template-columns: 1fr; gap: 48px; }
+  .como-visual { aspect-ratio: 16/9; }
+  .planos-intro { grid-template-columns: 1fr; gap: 32px; }
+  .planos-grid { grid-template-columns: 1fr; }
+  .upsell-row { grid-template-columns: 1fr 1fr; }
+  .depo-grid { grid-template-columns: 1fr; }
+  .divider { padding: 0 24px; }
+  footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Studio<span>Élite</span></a>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#para-quem">Para quem</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#depoimentos">Cases</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Agendar sessão</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-line"></div>
+      <span class="hero-tag">Imagem Executiva · São Paulo</span>
+    </div>
+    <h1>Sua imagem<br>é sua <em>maior</em><br>credencial.</h1>
+    <p class="hero-sub">Em 2 horas, transformamos sua presença digital. Fotografia profissional, vídeo, consultoria de estilo e estratégia de posicionamento — tudo em uma única sessão.</p>
+    <div class="hero-actions">
+      <a href="#planos" class="btn-primary">Ver planos e preços</a>
+      <a href="#como-funciona" class="btn-ghost">Como funciona</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-val">2h</div>
+      <div class="stat-lbl">Sessão completa</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-val">30+</div>
+      <div class="stat-lbl">Fotos editadas</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-val">3</div>
+      <div class="stat-lbl">Vídeos prontos</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-text">Para advogados · médicos · executivos · empresários</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<section class="como" id="como-funciona">
+  <div class="section-eyebrow reveal">
+    <div class="hero-line"></div>
+    <span class="section-tag">Metodologia</span>
+  </div>
+  <h2 class="section-h reveal">Uma sessão.<br><em>Autoridade para meses.</em></h2>
+
+  <div class="como-grid">
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Consultoria de Estilo</h3>
+          <p>Antes da sessão, nossa stylist analisa seu perfil profissional e orienta guarda-roupa, acessórios e paleta de cores alinhados à sua área de atuação.</p>
+        </div>
+        <span class="step-duration">Pré-sessão</span>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Preparação & Make</h3>
+          <p>A maquiadora profissional prepara você para a câmera — com técnica específica para fotografia em estúdio e vídeo vertical.</p>
+        </div>
+        <span class="step-duration">30 min</span>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Sessão de Fotos</h3>
+          <p>Fotógrafo especializado em retratos executivos. Direção de pose, expressão e cenário. Mínimo 30 fotos curadas para LinkedIn, Instagram e site.</p>
+        </div>
+        <span class="step-duration">45 min</span>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Gravação de Vídeos</h3>
+          <p>Roteiros curtos e diretos para Reels, Stories e LinkedIn. Apresentação, depoimento de autoridade e conteúdo educativo da sua área.</p>
+        </div>
+        <span class="step-duration">30 min</span>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>Consultoria Digital</h3>
+          <p>Análise dos seus perfis atuais, estratégia de posicionamento e plano de uso dos conteúdos gerados na sessão para os próximos 90 dias.</p>
+        </div>
+        <span class="step-duration">15 min</span>
+      </div>
+    </div>
+
+    <div class="como-visual reveal" style="transition-delay: 0.2s">
+      <div class="visual-placeholder">
+        <div class="big-num">2h</div>
+        <p>Sessão completa<br>em estúdio</p>
+      </div>
+      <div class="visual-badge">
+        <div class="visual-badge-label">Entrega garantida em</div>
+        <div class="visual-badge-val">5–7 dias úteis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="para-quem" id="para-quem">
+  <div class="section-eyebrow reveal">
+    <div class="hero-line"></div>
+    <span class="section-tag">Público</span>
+  </div>
+  <h2 class="section-h reveal">Feito para quem usa<br>redes como <em>negócio.</em></h2>
+  <p class="section-p reveal">Atendemos profissionais liberais e empresários que entendem que imagem é investimento — não gasto.</p>
+
+  <div class="perfis-grid reveal" style="transition-delay: 0.2s">
+    <div class="perfil">
+      <span class="perfil-icon">⚖️</span>
+      <h3>Advogados</h3>
+      <p>LinkedIn é seu novo cartão de visita. Clientes pesquisam você antes de ligar. Sua foto e presença digital fecham ou perdem o contato.</p>
+      <span class="perfil-tag">OAB ativa</span>
+    </div>
+    <div class="perfil">
+      <span class="perfil-icon">🩺</span>
+      <h3>Médicos</h3>
+      <p>Autoridade online gera pacientes sem depender de planos. Especialistas que constroem presença digital enchem agenda no particular.</p>
+      <span class="perfil-tag">CFM regulado</span>
+    </div>
+    <div class="perfil">
+      <span class="perfil-icon">💼</span>
+      <h3>Executivos</h3>
+      <p>Sua imagem no LinkedIn fala antes de você. Diretores e C-levels que investem em marca pessoal avançam mais rápido em suas carreiras.</p>
+      <span class="perfil-tag">C-Level & Board</span>
+    </div>
+    <div class="perfil">
+      <span class="perfil-icon">🏢</span>
+      <h3>Empresários</h3>
+      <p>Você é o rosto do negócio. Sua imagem profissional transmite a credibilidade que fecha contratos e atrai sócios e investidores.</p>
+      <span class="perfil-tag">PME & Startups</span>
+    </div>
+    <div class="perfil">
+      <span class="perfil-icon">📊</span>
+      <h3>Consultores</h3>
+      <p>Coaches, consultores de RH, finanças e estratégia. Seu posicionamento digital é seu currículo vivo — e ele precisa ser impecável.</p>
+      <span class="perfil-tag">Independentes</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="planos" id="planos">
+  <div class="planos-intro">
+    <div>
+      <div class="section-eyebrow reveal">
+        <div class="hero-line"></div>
+        <span class="section-tag">Investimento</span>
+      </div>
+      <h2 class="section-h reveal">Planos de<br><em>imagem</em><br>profissional.</h2>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <p class="section-p">Cada plano inclui sessão em estúdio equipado, fotógrafo especializado em retratos executivos, maquiadora profissional, stylist e consultoria de posicionamento digital.</p>
+      <p class="section-p" style="margin-top:16px; font-size:13px;">Atendemos em estúdios parceiros em Pinheiros, Itaim Bibi e Vila Olímpia. Agendamento em até 48h.</p>
+    </div>
+  </div>
+
+  <div class="planos-grid reveal">
+    <div class="plano-card">
+      <div class="plano-nome">Essencial</div>
+      <div class="plano-preco">R$2.000 <small>/ sessão</small></div>
+      <p class="plano-desc">Para profissionais que querem dar o primeiro passo com imagem de autoridade e saem com um arsenal completo de conteúdo.</p>
+      <ul class="plano-features">
+        <li>Sessão de 2 horas em estúdio</li>
+        <li>30 fotos profissionais editadas</li>
+        <li>3 vídeos prontos (Reels / LinkedIn)</li>
+        <li>Consultoria de guarda-roupa</li>
+        <li>Maquiagem profissional inclusa</li>
+        <li>Relatório de posicionamento digital</li>
+        <li>Entrega em 7 dias úteis</li>
+      </ul>
+      <a href="#contato" class="btn-plano">Solicitar proposta</a>
+    </div>
+
+    <div class="plano-card featured">
+      <div class="featured-badge">Mais escolhido</div>
+      <div class="plano-nome">Autoridade</div>
+      <div class="plano-preco">R$3.500 <small>/ sessão</small></div>
+      <p class="plano-desc">Para quem quer dominar o digital e construir presença de longo prazo. Entregamos um ecossistema completo de conteúdo.</p>
+      <ul class="plano-features">
+        <li>Tudo do plano Essencial</li>
+        <li>60 fotos curadas e editadas</li>
+        <li>8 vídeos (Reels, Stories, LinkedIn)</li>
+        <li>Consultoria completa de personal brand</li>
+        <li>Plano de conteúdo para 30 dias</li>
+        <li>Revisão e otimização de perfis digitais</li>
+        <li>Entrega prioritária em 5 dias úteis</li>
+        <li>1 sessão de acompanhamento (30 dias)</li>
+      </ul>
+      <a href="#contato" class="btn-plano">Solicitar proposta</a>
+    </div>
+
+    <div class="plano-card">
+      <div class="plano-nome">Premium Trimestral</div>
+      <div class="plano-preco">R$6.500 <small>/ trimestre</small></div>
+      <p class="plano-desc">Presença digital consistente o ano todo. Renovação trimestral de conteúdo com acompanhamento de posicionamento contínuo.</p>
+      <ul class="plano-features">
+        <li>3 sessões ao longo do trimestre</li>
+        <li>100+ fotos por período</li>
+        <li>20+ vídeos por período</li>
+        <li>Gestão de posicionamento digital</li>
+        <li>Acesso prioritário à agenda</li>
+        <li>Relatório mensal de resultados</li>
+        <li>Suporte via WhatsApp dedicado</li>
+        <li>Desconto de 10% em renovações</li>
+      </ul>
+      <a href="#contato" class="btn-plano">Solicitar proposta</a>
+    </div>
+  </div>
+
+  <div class="upsell-row reveal" style="transition-delay:0.3s">
+    <div class="upsell-item">
+      <div class="upsell-p">R$500</div>
+      <div class="upsell-n">Mini sessão de atualização (30 min)</div>
+    </div>
+    <div class="upsell-item">
+      <div class="upsell-p">R$800</div>
+      <div class="upsell-n">Headshots urgentes (entrega 48h)</div>
+    </div>
+    <div class="upsell-item">
+      <div class="upsell-p">R$1.200</div>
+      <div class="upsell-n">Consultoria avulsa de personal brand</div>
+    </div>
+    <div class="upsell-item">
+      <div class="upsell-p">R$2.500</div>
+      <div class="upsell-n">Sessão corporativa (equipe até 5)</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo" id="depoimentos">
+  <div class="section-eyebrow reveal">
+    <div class="hero-line"></div>
+    <span class="section-tag">Resultados</span>
+  </div>
+  <h2 class="section-h reveal">O que dizem<br>nossos <em>clientes.</em></h2>
+
+  <div class="depo-grid">
+    <div class="depo-card reveal">
+      <p class="depo-quote">"Em 15 dias após a sessão, tive 3 novos clientes via LinkedIn dizendo que meu perfil chamou atenção. O investimento se pagou na primeira semana."</p>
+      <div class="depo-author">
+        <div class="depo-avatar">R</div>
+        <div class="depo-info">
+          <strong>Ricardo M.</strong>
+          <span>Advogado tributarista · Itaim Bibi</span>
+        </div>
+      </div>
+    </div>
+    <div class="depo-card reveal" style="transition-delay:0.15s">
+      <p class="depo-quote">"Eu evitava aparecer nas redes por vergonha das fotos antigas. Hoje publico com confiança e minha agenda particular lotou em 2 meses."</p>
+      <div class="depo-author">
+        <div class="depo-avatar">A</div>
+        <div class="depo-info">
+          <strong>Dra. Ana P.</strong>
+          <span>Dermatologista · Jardins</span>
+        </div>
+      </div>
+    </div>
+    <div class="depo-card reveal" style="transition-delay:0.3s">
+      <p class="depo-quote">"Como empresário, sempre fui 'o cara dos bastidores'. A sessão me ajudou a entender que minha presença é um ativo do negócio — e os resultados provaram isso."</p>
+      <div class="depo-author">
+        <div class="depo-avatar">M</div>
+        <div class="depo-info">
+          <strong>Marcos F.</strong>
+          <span>CEO · Construtora · Vila Olímpia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contato">
+  <div class="section-eyebrow reveal" style="justify-content:center">
+    <div class="hero-line"></div>
+    <span class="section-tag">Próximo passo</span>
+    <div class="hero-line"></div>
+  </div>
+  <h2 class="section-h reveal">Pronto para construir<br>sua <em>autoridade digital?</em></h2>
+  <p class="section-p reveal">Atendemos em São Paulo. Agenda limitada a 3 profissionais por dia para garantir qualidade de entrega. Consulte disponibilidade agora.</p>
+  <div class="cta-actions reveal">
+    <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20saber%20mais%20sobre%20as%20sessões%20de%20imagem%20executiva." class="btn-primary">Falar no WhatsApp</a>
+    <a href="mailto:contato@studioelite.com.br" class="btn-ghost">Enviar e-mail</a>
+  </div>
+  <p class="cta-note reveal">Respondemos em até 2 horas em dias úteis · São Paulo, SP</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Studio<span>Élite</span></div>
+  <ul class="footer-links">
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#para-quem">Para quem</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#depoimentos">Cases</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Studio Élite · São Paulo, SP</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999999999?text=Olá!%20Quero%20agendar%20uma%20sessão." class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  if (cursor) { cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; }
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; }
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { if(ring){ ring.style.width='52px'; ring.style.height='52px'; ring.style.borderColor='rgba(201,163,85,0.8)'; } });
+  el.addEventListener('mouseleave', () => { if(ring){ ring.style.width='32px'; ring.style.height='32px'; ring.style.borderColor='rgba(201,163,85,0.5)'; } });
+});
+
+// Navbar scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
